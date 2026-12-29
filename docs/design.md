@@ -1,3 +1,17 @@
+# Implemented rules and trade-offs
+
+The December specification supersedes the original notes below. Those notes are preserved as a design history.
+
+- One pass, 12 lots per franchise. Unsold players stay unsold. Every 12-player block has four batters, four bowlers, two all-rounders and two keepers.
+- Monetary amounts are integer lakhs. Each lot opens for 15 seconds. An accepted bid preserves the greater of the old deadline and bid time plus 10 seconds. Exactly at the deadline is too late. Pause stores milliseconds, not a rounded number of seconds.
+- Reserve the pool floor per required slot after a purchase. Remaining slots must accommodate role gaps. This prevents overspending but cannot guarantee that required players will remain available. Incomplete squads are ineligible; no eligible team means no winner.
+- Score: mean of six best batting ratings (35%), five best bowling ratings (35%), two best all-rounders by mean skill (20%), and fraction of eight required roles covered (10%). Missing ratings score zero. Break ties by lower spend then stable team ID.
+- One auction per room. Embed lobby, bid audit and result in a single MongoDB aggregate so a bid and snapshot cannot diverge. A per-room promise queue serializes actions and version-checked writes reject stale work. Only settlement uses a transaction. Sequence advances once per transition, including lobby changes. Same-transition events share a sequence.
+- Clients join with a JWT and code. A bid includes the lot index as well as amount and idempotency key to prevent a delayed request buying the next player. Team identity and time come from the server. Accepted retries from the same team return the original sequence; conflicting key reuse fails.
+- Live snapshots include the latest 30 bids. Full history is available via the room bids endpoint. Rejoin and sequence gaps trigger synchronization. A restart reloads bidding rooms and schedules from persisted deadlines. Only the overdue lot settles; the next player receives the full 15 seconds.
+
+## Original working notes (historical)
+
 ## RULES
 
 1.There will be N lots of players to be sold.

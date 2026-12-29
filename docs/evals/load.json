@@ -1,0 +1,7 @@
+{
+  "concurrent": 20,
+  "runs": 50,
+  "bids": 1000,
+  "p95ms": 910.2,
+  "doubleSales": 0
+}

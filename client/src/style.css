@@ -1,0 +1,469 @@
+@import "tailwindcss";
+:root {
+  color-scheme: dark;
+  --lime: #c0fa48;
+  --muted: #a1afac;
+  --line: #2a3534;
+  background: #0a100f;
+  color: #f6f9f8;
+  font:
+    15px/1.55 "Manrope Variable",
+    sans-serif;
+}
+body {
+  margin: 0;
+}
+button,
+a,
+.tag,
+.brand,
+.row,
+.line,
+header,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button,
+a,
+summary {
+  cursor: pointer;
+  font-weight: 750;
+  transition:
+    color 0.18s,
+    background 0.18s;
+}
+a:hover,
+.quiet:hover,
+em,
+.tag {
+  color: var(--lime);
+}
+svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+button,
+input,
+select {
+  padding: 12px 17px;
+  border: 1px solid #354140;
+  border-radius: 9px;
+  background: #18201f;
+  font-size: 0.96rem;
+  min-height: 46px;
+}
+button {
+  justify-content: center;
+  white-space: nowrap;
+}
+button:hover {
+  background: #283533;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.primary,
+.brand span {
+  background: var(--lime);
+  color: #111809;
+  border-color: transparent;
+  font-weight: 850;
+}
+.primary:hover {
+  background: #d2ff7e;
+}
+.quiet,
+.eye {
+  background: none;
+  border: none;
+  color: #c2cecb;
+  padding: 0;
+}
+.quiet:hover,
+.eye:hover {
+  background: none;
+}
+h1,
+h2,
+.brand {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-style: italic;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+.brand {
+  font-size: 29px;
+  gap: 5px;
+  white-space: nowrap;
+  width: max-content;
+  color: white !important;
+}
+.brand span {
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  margin-right: 6px;
+  transform: skew(-7deg);
+}
+.brand svg {
+  width: 25px;
+  height: 25px;
+}
+h1 {
+  font-size: clamp(56px, 6vw, 106px);
+  margin: 20px 0 34px;
+}
+h2 {
+  font-size: clamp(36px, 3.5vw, 56px);
+}
+h3 {
+  font-size: 1.36rem;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+.tag,
+small {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+}
+small,
+p {
+  color: var(--muted);
+  display: block;
+}
+p {
+  margin-top: 10px;
+}
+b,
+strong {
+  font-weight: 800;
+}
+.entry {
+  display: grid;
+  grid-template-columns: 56% 1fr;
+  min-height: 100dvh;
+}
+.poster,
+.access {
+  padding: clamp(28px, 4vw, 80px);
+  display: flex;
+  flex-direction: column;
+}
+.poster {
+  justify-content: space-between;
+  background:
+    linear-gradient(
+      180deg,
+      #06121070,
+      transparent 23%,
+      #050f1038 44%,
+      #061110ed 82%,
+      #061110
+    ),
+    url("/stadium.png") 48% center/cover;
+  min-height: 700px;
+}
+.stats {
+  display: flex;
+  gap: clamp(20px, 4vw, 70px);
+  font-size: 22px;
+  font-weight: 800;
+}
+.stats small {
+  font-size: 0.68rem;
+  margin-top: 2px;
+}
+.access {
+  align-items: center;
+  background: radial-gradient(ellipse at top right, #14211c, transparent 55%);
+  position: relative;
+  justify-content: center;
+}
+.access > .quiet {
+  position: absolute;
+  right: 4vw;
+  top: 3.8vw;
+}
+.access form {
+  width: min(100%, 398px);
+  gap: 24px;
+}
+.stack,
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border: 1px solid var(--line);
+  background: #111817;
+  border-radius: 11px;
+}
+.switch button {
+  border: none;
+  background: none;
+  color: #a1afac;
+  padding: 9px;
+  min-height: 40px;
+}
+.switch .selected {
+  background: #293531;
+  color: white;
+  box-shadow: 0 1px 4px #0004;
+}
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  background: #101817;
+  min-width: 0;
+  font-weight: 500;
+  outline-color: var(--lime);
+}
+input::placeholder {
+  color: #7c8a88;
+}
+label input {
+  margin-top: 8px;
+}
+.eye {
+  position: absolute;
+  right: 16px;
+  top: 2px;
+}
+.access .primary {
+  min-height: 52px;
+  margin-top: 4px;
+}
+dialog,
+.panel,
+.empty {
+  padding: clamp(18px, 2.4vw, 34px);
+  border: 1px solid var(--line);
+  background: #121a19;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+dialog {
+  margin: auto;
+  width: min(95%, 530px);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #000b;
+}
+header {
+  padding: 20px 5%;
+  border-bottom: 1px solid var(--line);
+  gap: 22px;
+}
+nav {
+  margin: auto;
+  gap: 28px;
+}
+nav a,
+header button {
+  font-size: 0.9rem;
+  color: #c9d2d0;
+}
+main {
+  max-width: 1150px;
+  width: 91%;
+  margin: 40px auto 80px;
+}
+.hero {
+  padding: 4%;
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, #14241f 28%, transparent 82%),
+    url("/stadium.png") right 23%/67% auto no-repeat,
+    #14241f;
+  border: 1px solid #284039;
+  margin-bottom: 15px;
+}
+.hero h2 {
+  margin: 18px 0;
+}
+.row,
+.line {
+  justify-content: space-between;
+}
+.line {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.empty {
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+.cols > * {
+  min-width: 0;
+}
+.scout {
+  border-color: #364c29;
+  background: #182318;
+}
+progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--lime);
+}
+.lot h2 {
+  margin-top: 12px;
+  font-size: clamp(48px, 5vw, 82px);
+}
+.lot h3 {
+  font-size: 2.2rem;
+  color: var(--lime);
+}
+[role="alert"] {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ecf5e7;
+  color: #121e14;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-weight: 800;
+  box-shadow: 0 8px 25px #0006;
+  z-index: 5;
+}
+@media (max-width: 950px) {
+  header {
+    flex-wrap: wrap;
+  }
+  nav {
+    order: 4;
+    width: 100%;
+    justify-content: space-around;
+    gap: 6px;
+  }
+  header .quiet {
+    margin-left: auto;
+  }
+  .cols {
+    grid-template-columns: 1fr;
+  }
+  .entry {
+    grid-template-columns: 50% 1fr;
+  }
+  .stats {
+    font-size: 18px;
+  }
+  .hero {
+    background-size: cover, cover;
+    background-position:
+      center,
+      center 25%;
+  }
+}
+@media (max-width: 740px) {
+  .entry {
+    display: block;
+  }
+  .poster {
+    min-height: 310px;
+    padding: 22px;
+    background-position:
+      center,
+      50% 24%;
+  }
+  .pitch h1 {
+    font-size: 46px;
+    margin: 8px 0;
+  }
+  .stats {
+    display: none;
+  }
+  .access {
+    padding: 32px 22px;
+  }
+  .access > .quiet {
+    top: 0;
+    right: 22px;
+    transform: translateY(-50%);
+    background: #121a19;
+    padding: 0 14px;
+    border-radius: 8px;
+  }
+  .access form {
+    gap: 16px;
+  }
+  .brand {
+    font-size: 24px;
+  }
+  .brand span {
+    width: 32px;
+    height: 32px;
+  }
+  header {
+    gap: 12px;
+    padding: 14px 4%;
+  }
+  header button {
+    padding: 8px;
+    min-height: 36px;
+  }
+  nav a,
+  header .quiet {
+    font-size: 0.8rem;
+  }
+  nav svg {
+    display: none;
+  }
+  main {
+    margin: 24px auto;
+  }
+  .hero {
+    padding: 25px 16px;
+  }
+  .hero button {
+    padding: 10px;
+  }
+  small,
+  .tag {
+    font-size: 0.68rem;
+  }
+  .line {
+    font-size: 0.88rem;
+  }
+  .row {
+    gap: 7px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .hero h1 {
+    font-size: 50px;
+  }
+}

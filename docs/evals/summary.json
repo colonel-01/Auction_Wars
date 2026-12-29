@@ -1,0 +1,34 @@
+{
+  "gamesPerMode": 200,
+  "noWinner": 0,
+  "summary": [
+    {
+      "name": "heuristic / Balanced",
+      "wins": 117,
+      "winPct": 58.5,
+      "rating": 80.84,
+      "spendCr": 96.26,
+      "eligiblePct": 100,
+      "ratingPerCr": 0.84
+    },
+    {
+      "name": "heuristic / Moneyball",
+      "wins": 56,
+      "winPct": 28,
+      "rating": 79.82,
+      "spendCr": 96.64,
+      "eligiblePct": 99.75,
+      "ratingPerCr": 0.826
+    },
+    {
+      "name": "heuristic / Star chaser",
+      "wins": 27,
+      "winPct": 13.5,
+      "rating": 70.65,
+      "spendCr": 86.59,
+      "eligiblePct": 17.25,
+      "ratingPerCr": 0.814
+    }
+  ],
+  "model": null
+}
