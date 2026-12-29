@@ -38,12 +38,3 @@ Open http://127.0.0.1:3000. The first start downloads a MongoDB 7.0.24 binary (r
 
 Tests and load runs create temporary replica sets, never reset the configured database. See [design](docs/design.md) for rule decisions, [agents](docs/agents.md) for optional paid valuation and [the original specification](docs/Auction%20Wars%20Complete%20Project%20Specification%20and%20Master%20Prompt.md) for project goals.
 
-## Deploy
-
-Push to a Git host and connect [render.yaml](render.yaml) as a Render Blueprint. Provide MONGODB_URI for a MongoDB Atlas database with a database name, dedicated read/write user and network access from the service. Keep secrets in environment settings, not Git. The blueprint generates a persistent JWT secret and serves the client and sockets on one origin. Use a single always-on instance: idle sleep delays settlement until recovery. Confirm /health, register two accounts in separate profiles, join by code, add three bots, bid and refresh during the countdown.
-
-Alternatively set NODE_ENV=production, JWT_SECRET (at least 32 random characters), MONGODB_URI (replica set) and PORT, then run npm ci --include=dev, npm run build and npm start. Terminate HTTPS at a WebSocket-capable proxy. Rate limits are per source IP; configure trusted proxy hops for your actual topology before public traffic. See [.env.example](.env.example). Do not enable paid agents on an unrestricted public server without provider spending limits.
-
-The readiness endpoint returns HTTP 503 if MongoDB is disconnected. The authenticated room metrics endpoint reports decision counts, p50/p95 latency, fallbacks, tokens and estimated spend. The live room refreshes the panel every 15 seconds; members never receive raw model prompts or private ceilings.
-
-No Redis or BullMQ required. Multiple active application replicas need distributed timer ownership and a Socket.IO adapter; database version checks alone do not deliver events between replicas.
